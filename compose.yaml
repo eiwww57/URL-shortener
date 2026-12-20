@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: 123
       POSTGRES_DB: URL-shortener
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql
     healthcheck: 
       test: ["CMD-SHELL", "pg_isready -U admin -d URL-shortener"]
   app:
@@ -17,9 +17,9 @@ services:
       DATABASE_URL: postgres://admin:123@db:5432/URL-shortener?sslmode=disable
     depends_on:
       db:
-      condition: service_healthy
+        condition: service_healthy
     restart: unless-stopped 
-  volumes:
-    pgdata:
+volumes:
+  pgdata:
 
 
